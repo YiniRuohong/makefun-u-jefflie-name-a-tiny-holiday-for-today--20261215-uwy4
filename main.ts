@@ -1,21 +1,23 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { SENTENCE } from "./sentence.ts";
+import { validateSentence } from "./validate.ts";
 
 const ENTRY: string = SENTENCE;
 
-function validate(entry: string): void {
-  if (entry.length < 1 || entry.length > 199) {
-    throw new Error(`entry must be 1-199 characters, got ${entry.length}`);
+const DEFAULT_OUTPUT_PATH: string = "/output/entry.txt";
+
+function resolveOutputPath(): string {
+  const configured = process.env.MAKEFUN_OUTPUT;
+  if (configured !== undefined && configured.length > 0) {
+    return configured;
   }
-  if (entry !== entry.trimEnd()) {
-    throw new Error("entry must not end with trailing whitespace");
-  }
+  return DEFAULT_OUTPUT_PATH;
 }
 
 function main(): void {
-  const outputPath = process.env.MAKEFUN_OUTPUT ?? "/output/entry.txt";
-  validate(ENTRY);
+  const outputPath = resolveOutputPath();
+  validateSentence(ENTRY);
   mkdirSync(dirname(outputPath), { recursive: true });
   writeFileSync(outputPath, ENTRY, "utf8");
   console.log(ENTRY.length);
