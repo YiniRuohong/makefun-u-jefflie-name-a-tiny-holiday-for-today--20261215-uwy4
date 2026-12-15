@@ -9,7 +9,7 @@ function validate(entry: string): void {
     throw new Error(`entry must be 1-199 characters, got ${entry.length}`);
   }
   if (entry !== entry.trimEnd()) {
-    throw new Error("entry must not have trailing whitespace");
+    throw new Error("entry must not end with trailing whitespace");
   }
 }
 

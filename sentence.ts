@@ -1,2 +1,2 @@
-export const SENTENCE =
-  "Tiny Hooray Day: say 'hooray' out loud whenever anything goes right today. The bar is embarrassingly low -- hooray, you found a sock.";
+export const SENTENCE: string =
+  "Cold Tea Day: drink the cup you abandoned at 9am, cold, in one brave sip, and forgive whoever forgot it.";
